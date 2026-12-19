@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Das Tier in mir – Demo</title>
+<meta name="author" content="Valentin Wörner">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0e1318;--panel:#151c23;--line:#2a3540;--ink:#e8edf0;--soft:#8d9aa5;--hi:#ffffff;
+--eule:#b8405a;--hai:#2f9463;--wal:#dcc29b;--delfin:#4f7fc0}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:600;line-height:1.05;margin:0}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:820px;margin:0 auto}
+.hero{border-bottom:1px solid var(--line);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2.5rem);background:radial-gradient(120% 90% at 50% 0%,#1b2630,var(--bg))}
+.hero h1{font-size:clamp(40px,8vw,58px);color:var(--hi)}
+.hero p{color:var(--soft);max-width:34em;margin:.5em 0 0}
+.emb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,3vw,28px);margin:30px 0 6px}
+.emb figure{margin:0;text-align:center}
+.emb svg{width:100%;max-width:130px;height:auto}
+.emb figcaption{font-family:"Barlow Condensed",sans-serif;font-size:20px;letter-spacing:.04em;margin-top:6px}
+.emb small{display:block;color:var(--soft);font-size:13px}
+.hero p.rl{margin-top:26px;color:var(--ink)}
+.hero p.demo{display:inline-block;margin:.6em 0 0;padding:2px 10px;border:1px solid var(--line);border-radius:20px;font-size:13px;font-weight:600;color:var(--soft)}
+#rol svg{max-width:96px}#rol figcaption{font-size:17px}#rol small{font-style:italic}
+
+.tabs{display:flex;gap:6px;margin-bottom:20px;border-bottom:1px solid var(--line)}
+.tabs button{background:none;color:var(--soft);border-radius:0;border-bottom:2px solid transparent;padding:10px 14px}
+.tabs button.on{color:var(--hi);border-color:var(--hi)}
+button{font:inherit;font-weight:600;cursor:pointer;border:0;border-radius:10px;min-height:46px;padding:10px 20px}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--hi);outline-offset:2px}
+.go{background:var(--hi);color:#0e1318}
+.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,4vw,32px)}
+.panel+.panel{margin-top:16px}
+.panel h2{font-size:30px;color:var(--hi)}
+label{display:block;font-weight:600;margin-top:18px}
+input,textarea{width:100%;font:16px/1.5 Inter,sans-serif;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:12px;margin-top:6px}
+textarea{min-height:100px}
+.muted{color:var(--soft);font-size:14px}
+.prog{height:3px;background:var(--line);margin-bottom:10px}
+.prog i{display:block;height:100%;background:var(--hi);transition:width .25s}
+.meta{display:flex;justify-content:space-between;color:var(--soft);font-size:14px}
+.q{font-size:clamp(23px,4.6vw,30px);font-weight:500;margin:28px 0;min-height:2.3em;color:var(--hi)}
+.scale{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.scale button{background:var(--bg);color:var(--ink);border:1px solid var(--line);padding:12px 4px;display:flex;flex-direction:column;align-items:center;gap:4px;min-height:82px}
+.scale b{font-family:"Barlow Condensed",sans-serif;font-size:28px;line-height:1}
+.scale span{font-size:12.5px;font-weight:500;color:var(--soft);line-height:1.2}
+.scale button.on{background:var(--hi);color:#0e1318;border-color:var(--hi)}.scale button.on span{color:#3a4550}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:22px;flex-wrap:wrap}
+.top{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:24px;align-items:center}
+@media(max-width:560px){.top{grid-template-columns:minmax(0,1fr)}.top svg{max-width:140px}}
+.top svg{width:100%;height:auto;display:block;margin:0 auto}
+.top h2{font-size:clamp(44px,8vw,60px)}
+.bars{display:grid;gap:10px;margin:22px 0 8px}
+.bar{display:grid;grid-template-columns:5em minmax(0,1fr) 3.6em;white-space:nowrap;gap:12px;align-items:center;font-weight:500}
+.bar div{height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%}
+.bar span:last-child{text-align:right;font-family:"Barlow Condensed",sans-serif;font-size:20px}
+#radar{width:100%;max-width:400px;display:block;margin:10px auto 0}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+@media(max-width:560px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.tip{border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.tip h3{font-size:22px;color:var(--c);display:flex;align-items:center;gap:8px}
+.tip h3 svg{width:28px;height:28px}
+.tip p{margin:.35em 0 0;font-size:14.5px}
+.group{display:grid;gap:10px;margin-top:16px}
+.row{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.row svg{width:44px;height:44px}
+.row .nm{font-weight:600;color:var(--hi)}
+.row .mini{display:flex;gap:3px;margin-top:6px;height:5px}
+.row .mini i{display:block;border-radius:2px}
+.row .an{font-family:"Barlow Condensed",sans-serif;font-size:20px;text-align:right}
+.sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:16px}
+.sum div{border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+.sum b{display:block;font-family:"Barlow Condensed",sans-serif;font-size:30px;line-height:1.1}
+.foot{font-size:13px;color:var(--soft);margin-top:26px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.roles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
+@media(max-width:600px){.roles{grid-template-columns:minmax(0,1fr)}}
+.role{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px;text-align:left;color:var(--ink);display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:start;font-weight:400;min-height:0}
+.role:hover{border-color:var(--c)}
+.role svg{width:64px;height:64px}
+.role h3{font-size:24px;color:var(--c)}
+.role p{margin:.25em 0 0;font-size:14.5px}
+.role ul{margin:.5em 0 0;padding-left:1.1em;font-size:14px;color:var(--soft)}
+.tag{display:inline-block;font-size:12px;font-weight:600;border:1px solid var(--c);color:var(--c);border-radius:20px;padding:1px 9px;margin-top:6px}
+.combo{display:flex;justify-content:center;align-items:center;gap:clamp(10px,4vw,30px);margin:10px 0 6px}
+.combo svg{width:clamp(100px,26vw,150px);height:auto}
+.combo .plus{font-family:"Barlow Condensed",sans-serif;font-size:34px;color:var(--soft)}
+.final h2{text-align:center;font-size:clamp(34px,7vw,50px)}
+.final .sub{text-align:center;color:var(--soft);margin:.4em 0 0}
+.soon{display:grid;gap:10px;margin-top:14px}
+.soon div{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.soon b{color:var(--hi)}
+.role.sel{border-color:var(--c);box-shadow:inset 0 0 0 1px var(--c)}
+.tipbox{margin-top:14px;padding:12px 16px;border:1px solid var(--line);border-left:3px solid var(--hi);border-radius:10px;font-size:14.5px}
+.tipbox ul{margin:.4em 0 0;padding-left:1.1em}
+.tipbox li{margin:.25em 0}
+.rh{display:block;margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--panel);background:color-mix(in srgb,var(--c) 14%,var(--bg));border-left:3px solid var(--c);font-size:13.5px;color:var(--ink)}
+.rl{display:inline-block;font-weight:700;color:var(--c);margin-right:2px}
+.cons{display:block;margin-top:8px;font-size:13.5px;color:var(--soft)}
+.role .tag{margin:6px 0 2px}
+.cons b{font-weight:600;color:var(--c)}
+.pick{display:block;font-size:13px;font-weight:600;color:var(--c);margin-top:6px}
+button:disabled{opacity:.4;cursor:default}
+.plan{display:grid;gap:0;margin-top:16px;border-left:2px solid var(--line);padding-left:18px}
+.plan>div{position:relative;padding:0 0 18px}
+.plan>div::before{content:"";position:absolute;left:-25px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--hi)}
+.plan .when{display:block;font-size:13px;color:var(--soft);font-weight:600}
+.plan b{color:var(--hi);font-size:17px}
+.plan p{margin:.2em 0 0;font-size:14.5px}
+.badge{margin-top:14px;max-width:420px}.badge img{width:100%;display:block;border-radius:18px;border:1px solid var(--line)}
+.bal{margin:4px 0 8px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;font-size:14.5px}
+.dock{position:relative;width:min(230px,56vw);margin:6px auto 46px}
+.dock>svg{width:100%;height:auto;display:block}
+.tile{position:absolute;width:40%;aspect-ratio:1;border-radius:50%;background:var(--panel);top:68%;box-shadow:0 0 0 2px var(--panel)}
+.tile svg{width:100%;height:100%;display:block}
+.tile.tr{left:69%}.tile.tl{left:-9%}
+blockquote{margin:16px 0 0;padding:14px 18px;border-left:3px solid var(--hi);font-size:17px;color:var(--hi)}
+</style>
+</head>
+<body>
+
+
+<div class="band hero"><div class="wrap">
+  <h1>Das Tier in mir</h1>
+  <p class="demo">Demo-Version</p>
+  <p>Finde dein Tier – und wähle die Rolle, mit der du unsere Gruppe stärker machst. Ein kleiner Vorgeschmack auf das, was bis zum Sommer kommt.</p>
+  <div class="emb" id="emb"></div>
+  <p class="rl">…und vier Rollen, die du dir selbst aussuchst:</p>
+  <div class="emb" id="rol"></div>
+</div></div>
+<div class="band"><div class="wrap"><div id="app"></div></div></div>
+<script>
+{
+const A={
+ eule:{n:'Eule',k:'Wissen, Struktur',c:'var(--eule)',items:[1,6,12,15,17,21,25,29],
+  d:'Du denkst gründlich nach, prüfst Fakten und bringst Ordnung ins Chaos. Wenn es genau sein muss, ist auf dich Verlass.',
+  t:'Im Team machst du den Plan und findest Fehler, bevor sie passieren.'},
+ hai:{n:'Hai',k:'Ziele, Initiative',c:'var(--hai)',items:[2,8,11,13,20,22,26,30],
+  d:'Du packst an, setzt dir Ziele und sprichst Dinge direkt an. Unter Druck wirst du eher schneller als nervöser.',
+  t:'Im Team bringst du Tempo rein und sorgst dafür, dass etwas fertig wird.'},
+ wal:{n:'Wal',k:'Hilfe, Zusammenhalt',c:'var(--wal)',items:[3,5,10,16,18,23,27,31],
+  d:'Du hörst zu, merkst, wie es anderen geht, und sorgst dafür, dass niemand zurückbleibt. Bei Streit suchst du den fairen Weg.',
+  t:'Im Team hältst du die Gruppe zusammen.'},
+ delfin:{n:'Delfin',k:'Kontakt, Ideen',c:'var(--delfin)',items:[4,7,9,14,19,24,28,32],
+  d:'Du gehst auf Menschen zu, hast ständig neue Ideen und steckst andere mit Begeisterung und Humor an.',
+  t:'Im Team bringst du Schwung, Einfälle und gute Laune.'}
+};
+const K=Object.keys(A);
+const Q=['Ich möchte verstehen, warum etwas funktioniert.','Ich setze mir Ziele und verfolge sie konsequent.','Ich merke, wenn jemand Unterstützung braucht.','Ich bringe gern neue Ideen in eine Gruppe ein.','Mir ist wichtig, dass alle einbezogen werden.','Ich prüfe Informationen, bevor ich entscheide.','Ich komme gern mit neuen Menschen ins Gespräch.','Ich übernehme bei Aufgaben gern die Initiative.','Ich kann andere mit meiner Begeisterung anstecken.','Ich höre anderen aufmerksam zu.','Ich mag Aufgaben, die mich herausfordern.','Ich arbeite gern mit einem klaren Plan.','Ich spreche Probleme direkt an.','Ich probiere spontan neue Möglichkeiten aus.','Ich achte auch auf kleine Details.','Ich suche bei Streit nach einer fairen Lösung.','Ich nehme mir Zeit, um gründlich nachzudenken.','Ich helfe gern, auch wenn ich nichts dafür bekomme.','Ich bringe gern Humor in den gemeinsamen Alltag.','Ich treffe Entscheidungen auch unter Zeitdruck.','Ich lese mich in Themen ein, bevor ich mitrede.','Wenn niemand entscheidet, mache ich es.','Ich merke, wenn jemand in der Gruppe still geworden ist.','Ich habe ständig neue Ideen, was wir zusammen machen könnten.','Ich entscheide oft aus dem Bauch, ohne lange nachzudenken.','Ich warte lieber ab, bis jemand anderes den ersten Schritt macht.','Die Probleme anderer gehen mich meistens nichts an.','Neue Situationen und fremde Menschen machen mich eher müde.','Ich merke schnell, wenn ein Plan eine Lücke hat.','Ich bleibe dran, auch wenn es unbequem wird.','Mir fällt es leicht, mich in andere hineinzuversetzen.','Ich stelle gern Leute einander vor.'];
+const NQ=Q.length,REV=[25,26,27,28],MAX=8*4,MIN=8;
+const L=['trifft kaum zu','eher nicht','eher ja','trifft sehr zu'];
+
+/* Emblems: flat angular sigils, cut-outs via mask */
+const mx=p=>p.map(([x,y])=>[100-x,y]);
+const P=p=>'M'+p.map(q=>q.join(' ')).join(' L')+'Z';
+const half=r=>P([...r,...mx(r).reverse().slice(1,-1)]);
+const pair=p=>P(p)+P(mx(p).reverse());
+const oct=(x,y,r)=>{const a=[];for(let i=0;i<8;i++){const t=Math.PI/8+i*Math.PI/4;a.push([+(x+r*Math.cos(t)).toFixed(2),+(y+r*Math.sin(t)).toFixed(2)])}return P(a)};
+const dia=(x,y,r)=>P([[x,y-r],[x+r,y],[x,y+r],[x-r,y]]);
+const G={
+eule:{s:[half([[50,22],[60,23],[71,13],[74,32],[70,48],[50,58]]),half([[50,50],[67,52],[74,66],[63,82],[50,89]])],
+ c:[oct(40,37,7.5)+oct(60,37,7.5),P([[46,46],[54,46],[50,53]]),P([[34,57],[50,64],[66,57],[66,60],[50,67],[34,60]]),pair([[56,70],[62,74],[56,78],[50,76]])],
+ o:[dia(41,37,2.6)+dia(59,37,2.6)]},
+hai:{s:[P([[91,50],[80,44],[62,40],[54,40],[30,43],[19,48],[9,30],[13,50],[10,66],[19,55],[32,57],[50,60],[76,57]]),P([[56,40.5],[47,21],[42,42]]),P([[56,59],[45,73],[62,58]])],
+ c:[P([[75,46],[81,46.5],[80,48.8],[75,48]]),P([[60,46],[62,46],[61,54],[59,54]])+P([[64,46],[66,46],[65,53],[63,53]])+P([[68,46],[70,46],[69,52],[67,52]]),P([[87,52.5],[72,55],[74,57],[76,55.4],[78,57],[80,55],[82,56.6],[84,54.4]])],o:[]},
+wal:{t:'translate(6 6) scale(.88)',s:[P([[9,52],[13,42],[27,34],[48,34],[64,40],[78,46],[84,44],[87,31],[92,33],[89,43],[97,40],[95,47],[85,52],[72,58],[54,66],[30,66],[15,62]]),P([[37,63],[51,79],[44,80],[33,66]]),'M29 24 L31 24 L31 31 L29 31Z',P([[27,31],[21,25],[23,23],[28,29]])+P([[33,31],[39,25],[37,23],[32,29]])],
+ c:[dia(22,47,2.8),P([[13,56],[42,61],[42,63],[14,58]])+P([[16,60],[40,64.5],[40,66],[18,62]])],o:[]},
+delfin:{t:'translate(5 5) scale(.9)',s:['M93 55 L81 50.5 C79 44 73 39.5 64 38.5 C52 37.5 38 41 28 49 C23 53 19 56 16 58 L7 51 L10.5 61 L7 71 L18 63 C26 64 35 66 45 66.5 C59 67 72 63 81 57.5 Z','M57 39.5 C52 32 47 27 42 23 C44 30 44.5 36 43.5 41 Z','M63 63.5 C60 69 56 72 51 73.5 C53.5 69.5 55 66.5 55 64.5 Z'],
+ c:['M72 43.4 A2.6 2.6 0 1 0 72 48.6 A2.6 2.6 0 1 0 72 43.4Z',P([[81,52.6],[92,54.6],[91,55.8],[81,54.2]])],o:[]}
+};
+let n=0;
+const em=k=>{const g=G[k],id='em'+(++n),f=a=>a.map(d=>`<path d="${d}"/>`).join('');return `<svg class="sg" viewBox="0 0 100 100" style="color:${A[k].c}" aria-hidden="true"><mask id="${id}"><g transform="${g.t||''}"><g fill="#fff">${f(g.s)}</g><g fill="#000">${f(g.c)}</g><g fill="#fff">${f(g.o)}</g></g></mask><circle cx="50" cy="50" r="47" fill="none" stroke="currentColor" stroke-width="1" opacity=".45"/><rect width="100" height="100" fill="currentColor" mask="url(#${id})"/></svg>`};
+document.getElementById('emb').innerHTML=K.map(k=>`<figure>${em(k)}<figcaption style="color:${A[k].c}">${A[k].n}</figcaption><small>${A[k].k}</small></figure>`).join('');
+
+const rot=(m,n,cx=50,cy=50,o=0)=>Array.from({length:n},(_,i)=>`<g transform="rotate(${o+i*360/n} ${cx} ${cy})">${m}</g>`).join('');
+const mir=m=>`${m}<g transform="translate(100 0) scale(-1 1)">${m}</g>`;
+const c=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}"/>`;
+const T={
+eule:{n:'Sage Architect',t:'„Erst verstehen, dann bauen.“',col:'#b8405a',
+ s:mir('<path d="M50 22 L53 25 L71 66 L68.5 67.5 L50 30Z"/><path d="M69 64 L74 76 L71.5 77 L67 66Z"/>')+c(50,22,6)+'<rect x="48.6" y="9" width="2.8" height="8" rx="1.4"/>'+mir('<path d="M50 73 C42 69 32 68 20 70 L20 86 C32 84 42 85 50 89Z"/>')+'<path d="M34 50 C40 46 60 46 66 50 L65 52.5 C59 49 41 49 35 52.5Z"/>',
+ x:c(50,22,2.4)+mir('<path d="M24 74.5 C32 73.5 40 74.5 46 77 L46 78.4 C40 76 32 75 24 76Z"/><path d="M24 79.5 C32 78.5 40 79.5 46 82 L46 83.4 C40 81 32 80 24 81Z"/>')},
+hai:{n:'Vanguard Captain',t:'„Einer muss vorangehen.“',col:'#2f9463',
+ s:rot('<rect x="48" y="9" width="4" height="22" rx="1"/><circle cx="50" cy="9.5" r="3.6"/>',8,50,50,22.5)+c(50,50,24)+c(50,50,8),
+ x:c(50,50,18.5)+c(50,50,3.2),o:rot('<rect x="48.3" y="27" width="3.4" height="17"/>',8,50,50,22.5)},
+wal:{n:'Poet Healer',t:'„Niemand bleibt zurück.“',col:'#dcc29b',
+ s:mir('<path d="M50 10 C58 18 62 32 60 50 C58 60 55 66 51 70 L50 70 Z"/>')+'<rect x="48.8" y="68" width="2.4" height="8"/>'+'<path d="M50 92 C43 86 37 82 37 76.5 C37 72.5 40.5 70.5 43.5 70.5 C46.5 70.5 48.5 72.5 50 74.5 C51.5 72.5 53.5 70.5 56.5 70.5 C59.5 70.5 63 72.5 63 76.5 C63 82 57 86 50 92Z"/>',
+ x:'<path d="M49.2 14 H50.8 V68 H49.2Z"/>'+mir('<path d="M51 30 L58 25 L58.6 26.4 L51.6 31.6Z"/><path d="M51 42 L59.5 37 L60 38.4 L51.6 43.6Z"/><path d="M51 54 L58.5 50 L59 51.4 L51.6 55.6Z"/>'),o:''},
+delfin:{n:'Visionary Explorer',t:'„Was wäre, wenn …?“',col:'#4f7fc0',
+ s:rot('<path d="M50 50 L46 40 L50 8 L54 40Z"/>',4)+rot('<path d="M50 50 L47.5 44 L50 22 L52.5 44Z"/>',4,50,50,45)+c(50,50,34).replace('/>',' fill="none" stroke="#fff" stroke-width="2.2"/>'),
+ x:rot('<path d="M50 50 L50 8 L54 40Z"/>',4)+c(50,50,3),o:c(50,50,1.6)}
+};
+
+const CONS={
+ eule:{eule:'Du machst, was du sowieso gut kannst: Überblick behalten. Achte darauf, nicht alles allein zu planen.',hai:'Du triffst Entscheidungen, bevor alles perfekt durchdacht ist. Das kostet Überwindung – aber so werden deine Pläne wirklich wahr.',wal:'Du lenkst den Blick von Aufgaben auf Menschen. Das heißt: mal nachfragen statt nachdenken – und zuhören, ohne gleich zu lösen.',delfin:'Du schlägst Dinge vor, die noch nicht durchgeplant sind. Das heißt: Unsicherheit aushalten und andere mit Ideen anstecken.'},
+ hai:{eule:'Du bremst dein Tempo und planst erst gründlich. Das heißt: Details ernst nehmen, auch wenn es dich ungeduldig macht.',hai:'Du machst, was dir liegt: vorangehen. Achte darauf, die anderen mitzunehmen, statt über sie hinweg zu entscheiden.',wal:'Du stellst eigene Ziele zurück und achtest auf die anderen. Das heißt: zuhören, auch wenn du schon eine Lösung im Kopf hast.',delfin:'Du steckst deine Energie in neue Ideen statt in Ergebnisse. Das heißt: Dinge ausprobieren, auch wenn sie nicht sofort klappen.'},
+ wal:{eule:'Du ordnest und planst, statt nur für andere da zu sein. Das heißt: Struktur geben, auch wenn es sich weniger herzlich anfühlt.',hai:'Du triffst Entscheidungen, auch wenn nicht alle zufrieden sind. Das ist für dich die größte Überwindung – und gibt der Gruppe Halt.',wal:'Du machst, was dir liegt: für andere da sein. Achte darauf, dich dabei nicht selbst zu vergessen.',delfin:'Du bringst eigene Ideen ein, statt nur auf andere zu achten. Das heißt: dich zeigen und auch mal im Mittelpunkt stehen.'},
+ delfin:{eule:'Du bleibst bei einer Sache, bis sie durchdacht ist. Das heißt: weniger springen, mehr dranbleiben.',hai:'Aus deinen Ideen werden Termine. Das heißt: dich festlegen und Verantwortung übernehmen, wenn es ernst wird.',wal:'Du hörst mehr zu, als du erzählst. Das heißt: Raum für die Leiseren in der Gruppe schaffen.',delfin:'Du machst, was dir liegt: Ideen haben und Leute zusammenbringen. Achte darauf, dass aus Ideen auch etwas wird.'}
+};
+const ROLE={
+ eule:{d:'Du gibst der Gruppe Struktur und Überblick.',t:['plant die Logistik für Treffen','behält im Blick, was ansteht','erinnert an Termine und Absprachen']},
+ hai:{d:'Du gehst voran und hältst den Kurs.',t:['setzt das nächste Datum fest','entscheidet, wenn alle zögern','sorgt dafür, dass Pläne wirklich passieren']},
+ wal:{d:'Du sorgst dafür, dass sich alle gesehen fühlen.',t:['meldet sich bei denen, die länger nicht da waren','hört zu und fragt nach','hilft, Spannungen fair zu lösen']},
+ delfin:{d:'Du bringst neue Ideen und ein gemeinsames Ziel.',t:['schlägt neue Aktivitäten vor','bringt Leute zusammen, die sich selten sehen','denkt groß: Wo wollen wir als Gruppe hin?']}
+};
+let tn=0;
+const emT=k=>{const f=T[k],id='tm'+(++tn);return `<svg class="sg" viewBox="0 0 100 100" style="color:${A[k].c}" aria-hidden="true"><mask id="${id}"><g fill="#fff">${f.s}</g><g fill="#000">${f.x}</g><g fill="#fff">${f.o||''}</g></mask><circle cx="50" cy="50" r="47" fill="none" stroke="currentColor" stroke-width="1" opacity=".45"/><rect width="100" height="100" fill="currentColor" mask="url(#${id})"/></svg>`};
+document.getElementById('rol').innerHTML=K.map(k=>`<figure>${emT(k)}<figcaption style="color:${A[k].c}">${T[k].n}</figcaption><small>${T[k].t}</small></figure>`).join('');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const app=document.getElementById('app');
+let S={step:-1,ans:Array(NQ).fill(0),roles:[]};
+const scores=a=>Object.fromEntries(K.map(k=>[k,A[k].items.reduce((s,n)=>{const v=+a[n-1]||0;return s+(v&&REV.includes(n)?5-v:v)},0)]));
+const tops=sc=>{const m=Math.max(...K.map(k=>sc[k]));return K.filter(k=>sc[k]===m)};
+const low=sc=>{const m=Math.min(...K.map(k=>sc[k]));return K.filter(k=>sc[k]===m)};
+const top=()=>{try{app.scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}};
+function keep(){try{localStorage.setItem('tier-teaser-3',JSON.stringify(S))}catch(e){}}
+function go(st){S.step=st;keep();render();top()}
+function render(){
+ if(S.step<0)return intro();
+ if(S.step<NQ)return question();
+ if(S.step===NQ)return result();
+ if(S.step===NQ+1)return roles();
+ final();
+}
+function intro(){
+ app.innerHTML=`<div class="panel"><h2>So funktioniert's</h2>
+ <p><b>1. Dein Tier.</b> 32 kurze Aussagen (ca. 5 Minuten) zeigen, welches Tier am stärksten in dir steckt – also wie du dich in der Gruppe meistens verhältst.</p>
+ <p><b>2. Deine Rolle.</b> Danach wählst du selbst eine oder zwei Rollen – also welche Verantwortung du für die Gruppe übernehmen willst. Dein Tier gibt dir einen Vorschlag – entscheiden tust du.</p>
+ <p class="muted">Tippe bei jeder Aussage an, wie sehr sie zutrifft: 1 = trifft kaum zu · 2 = eher nicht · 3 = eher ja · 4 = trifft sehr zu. Entscheide danach, wie du dich <b>meistens</b> erlebst. Dein Ergebnis bleibt nur auf deinem Gerät – nichts wird verschickt.</p>
+ <button class="go" id="go">Test starten</button></div>`;
+ document.getElementById('go').onclick=()=>go(0);
+}
+function question(){
+ const i=S.step,v=S.ans[i];
+ app.innerHTML=`<div class="panel"><div class="prog"><i style="width:${i/NQ*100}%"></i></div>
+ <div class="meta"><span>Aussage ${String(i+1).padStart(2,'0')} / ${NQ}</span><span>${S.ans.filter(Boolean).length} beantwortet</span></div>
+ <p class="q">${Q[i]}</p>
+ <div class="scale">${L.map((l,j)=>`<button id="a${j+1}" class="${v===j+1?'on':''}" data-v="${j+1}"><b>${j+1}</b><span>${l}</span></button>`).join('')}</div>
+ <div class="nav"><button class="ghost" id="back">← ${i?'Zurück':'Start'}</button>${v?'<button class="ghost" id="nx">Weiter →</button>':''}</div></div>`;
+ app.querySelectorAll('.scale button').forEach(b=>b.onclick=()=>{S.ans[i]=+b.dataset.v;b.classList.add('on');setTimeout(()=>{S.step=nxt(i);keep();render()},160)});
+ document.getElementById('back').onclick=()=>{S.step=i-1;render()};
+ const n=document.getElementById('nx');if(n)n.onclick=()=>{S.step=nxt(i);keep();render()};
+}
+const nxt=i=>{if(i<NQ-1)return i+1;const m=S.ans.findIndex(x=>!x);return m<0?NQ:m};
+function result(){
+ const s=scores(S.ans),tp=tops(s),o=[...K].sort((a,b)=>s[b]-s[a]);
+ app.innerHTML=`<div class="panel"><div class="top"><div>${em(tp[0])}</div>
+ <div><div class="muted">Dein Tier</div><h2 style="color:${A[tp[0]].c}">${tp.map(k=>A[k].n).join(' & ')}</h2>
+ <p style="margin:.5em 0 0">${tp.map(k=>A[k].d).join(' ')}</p></div></div>
+ <div class="bars">${o.map(k=>`<div class="bar"><span>${A[k].n}</span><div><i style="width:${pct(s[k])}%;background:${A[k].c}"></i></div><span>${pct(s[k])} %</span></div>`).join('')}</div>
+ ${balanced(s)?`<p class="bal">Dein Profil ist ausgeglichen – ${close(s).map(k=>A[k].n).join(', ').replace(/, ([^,]*)$/,' und $1')} liegen fast gleichauf. Du bringst mehrere Stärken fast gleich stark mit.</p>`:''}<p class="muted">0 % heißt: bei allen Aussagen „trifft kaum zu“, 100 %: bei allen „trifft sehr zu“. Jeder Mensch hat alle vier in sich – nur unterschiedlich stark.</p><p class="bal"><b>Stand heute.</b> Dein Ergebnis ist eine Momentaufnahme, kein Etikett. Schau auf dein ganzes Profil, nicht nur auf das Tier ganz oben.</p></div>
+ <div class="panel"><h2>Dein Stärkenprofil</h2><svg id="radar" viewBox="0 0 400 400" role="img" aria-label="Stärkenprofil"></svg></div>
+ <div class="panel"><h2>Und jetzt: deine Rolle</h2><p style="margin:.4em 0 0">Dein Tier zeigt, wie du bist. Deine Rolle zeigt, was du der Gruppe <b>geben</b> willst – und die wählst du selbst.</p>
+ <div class="nav"><button class="ghost" id="edit">Antworten ändern</button><button class="go" id="next" style="margin:0">Rolle wählen →</button></div></div>`;
+ radar(s);
+ document.getElementById('edit').onclick=()=>go(0);
+ document.getElementById('next').onclick=()=>go(NQ+1);
+}
+function roles(){
+ const s=scores(S.ans),fit=tops(s),grow=low(s).filter(k=>!fit.includes(k));
+ const ord=[...K].sort((a,b)=>s[b]-s[a]);
+ const hint=k=>{const i=fit.includes(k)?0:grow.includes(k)?3:Math.min(ord.indexOf(k),2);return [['Passt zu deinem Tier','Hier bist du schon stark.'],['Deine zweite Stärke','Eine gute Ergänzung als zweite Rolle.'],['Raus aus der Komfortzone','Machbar, wenn du dich etwas trauen willst.'],['Deine Wachstumsrolle','Die größte Herausforderung – und hier lernst du am meisten.']].at(i)};
+ if(!Array.isArray(S.roles))S.roles=[];
+ app.innerHTML=`<div class="panel"><h2>Wähle deine Rolle</h2>
+ <p style="margin:.4em 0 0">Welche Verantwortung willst du für die Gruppe übernehmen? Wähle <b>eine Hauptrolle</b> – und wenn du magst, <b>eine zweite</b>. Mehr nicht: Wer alles übernimmt, ist am Ende für nichts richtig verantwortlich.</p>
+ <p class="muted" style="margin:.5em 0 0">Du kannst jede Rolle wählen – auch eine, die gar nicht zu deinem Tier passt. Genau da wächst man oft am meisten.</p>
+ <div class="roles">${K.map(k=>`<button class="role" id="r-${k}" style="--c:${A[k].c}" aria-pressed="false">${emT(k)}<div><h3>${T[k].n}</h3><span class="tag">${hint(k)[0]}</span><p>${ROLE[k].d}</p><ul>${ROLE[k].t.map(x=>`<li>${x}</li>`).join('')}</ul><span class="cons"><b>Als ${A[fit[0]].n}:</b> ${CONS[fit[0]][k]}</span><span class="pick" id="p-${k}"></span></div></button>`).join('')}</div>
+ <p class="muted" id="hint" style="margin:.8em 0 0"></p>
+ <div class="nav"><button class="ghost" id="back">← Zurück zum Ergebnis</button><button class="go" id="done" style="margin:0">Fertig →</button></div></div>`;
+ const upd=()=>{K.forEach(k=>{const i=S.roles.indexOf(k),b=document.getElementById('r-'+k);b.classList.toggle('sel',i>=0);b.setAttribute('aria-pressed',i>=0);document.getElementById('p-'+k).textContent=i===0?'✓ Hauptrolle':i===1?'✓ Zweite Rolle':''});
+  const d=document.getElementById('done');d.disabled=!S.roles.length;
+  document.getElementById('hint').textContent=!S.roles.length?'Wähle mindestens eine Rolle.':S.roles.length===1?'Du kannst noch eine zweite Rolle dazunehmen – musst aber nicht.':'Zwei Rollen gewählt. Tippe eine an, um sie wieder abzuwählen.'};
+ K.forEach(k=>document.getElementById('r-'+k).onclick=()=>{const i=S.roles.indexOf(k);if(i>=0)S.roles.splice(i,1);else if(S.roles.length<2)S.roles.push(k);else{document.getElementById('hint').textContent='Maximal zwei Rollen – wähle erst eine ab.';return}keep();upd()});
+ upd();
+ document.getElementById('done').onclick=()=>{if(S.roles.length)go(NQ+2)};
+ document.getElementById('back').onclick=()=>go(NQ);
+}
+function final(){
+ const s=scores(S.ans),tp=tops(s)[0],rs=(Array.isArray(S.roles)&&S.roles.length)?S.roles:[tp];
+ app.innerHTML=`<div class="panel final"><div class="dock">${em(tp)}${rs.map((r,i)=>`<div class="tile ${rs.length>1?(i?'tr':'tl'):'tr'}">${emT(r)}</div>`).join('')}</div>
+ <h2><span style="color:${A[tp].c}">${A[tp].n}</span> · ${rs.map(r=>`<span style="color:${A[r].c}">${T[r].n}</span>`).join(' &amp; ')}</h2>
+ <p class="sub">Dein Tier begleitet dich – ${rs.length>1?'deine Rollen hast':'deine Rolle hast'} du gewählt.</p>
+ ${rs.map((r,i)=>`<p style="margin-top:18px"><b>${rs.length>1?(i?'Zweite Rolle':'Hauptrolle')+' – ':''}${T[r].n}:</b> ${ROLE[r].d}</p><ul>${ROLE[r].t.map(x=>`<li>${x}</li>`).join('')}</ul>`).join('')}
+ <p class="muted">Dein Ergebnis bleibt auf diesem Gerät gespeichert – wenn du die Seite wieder öffnest, ist es noch da.</p>
+ <label for="stxt">Für den Gruppenchat (freiwillig)</label><textarea id="stxt" readonly rows="2"></textarea><div class="nav" style="margin-top:10px"><button class="ghost" id="copy">Text kopieren</button><span class="muted" id="copied"></span></div>
+ <div class="nav"><button class="ghost" id="chg">Rollen ändern</button><button class="ghost" id="again">Test neu starten</button></div></div>
+ <div class="panel"><h2>Kein Sortierhut</h2>
+ <blockquote>Niemand landet in einem Haus. Wir sind eine Crew – und jede Crew braucht jemanden, der plant, jemanden, der vorangeht, jemanden, der auf die anderen achtet, und jemanden, der neue Ideen hat. Der Test zeigt dir, was du schon mitbringst. Was du der Gruppe geben willst, entscheidest du selbst.</blockquote></div>
+ <div class="panel"><h2>Unser Fahrplan bis zum Sommer</h2><p style="margin:.4em 0 0">Das hier ist nur der Anfang. Die genauen Termine legen wir gemeinsam fest.</p>
+ <div class="plan">${PLAN.map((p,i)=>`<div><span class="when">${p[0]}</span><b>${p[1]}</b><p>${p[2]}</p></div>`).join('')}</div></div>
+ <p class="foot">© 2026 Valentin Wörner – Konzept, Rollen und Demo. Grundlage: Arbeitsblatt „Das Tier in mir – meine Stärken“ von Valentin Wörner, erstellt für den BDKJ Fulda (Freiwilligendienste). Inspiration: Tiermodell, u. a. Tobias Beck.</p>`;
+ document.getElementById('chg').onclick=()=>go(NQ+1);
+ document.getElementById('stxt').value=`Ich bin ${A[tp].n} · ${rs.map(r=>T[r].n).join(' & ')} – Das Tier in mir`;
+ document.getElementById('copy').onclick=async()=>{const t=document.getElementById('stxt');const m=document.getElementById('copied');try{await navigator.clipboard.writeText(t.value);m.textContent='Kopiert!'}catch(e){t.focus();t.select();m.textContent='Markiert – jetzt kopieren.'}};
+ document.getElementById('again').onclick=()=>{S={step:0,ans:Array(NQ).fill(0),roles:[]};keep();render();top()};
+}
+const pct=v=>Math.round((v-MIN)/(MAX-MIN)*100);
+const HEX={eule:'#b8405a',hai:'#2f9463',wal:'#dcc29b',delfin:'#4f7fc0'};
+const close=sc=>{const o=[...K].sort((a,b)=>sc[b]-sc[a]);return o.filter(k=>sc[o[0]]-sc[k]<=2)};
+const balanced=sc=>close(sc).length>=2;
+const xe=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let bn2=0;
+function mark(k,kind,x,y,size){const id='bm'+(++bn2),col=HEX[k];let inner;
+ if(kind==='a'){const g=G[k],f=a=>a.map(d=>`<path d="${d}"/>`).join('');inner=`<g transform="${g.t||''}"><g fill="#fff">${f(g.s)}</g><g fill="#000">${f(g.c)}</g><g fill="#fff">${f(g.o)}</g></g>`}
+ else{const f=T[k];inner=`<g fill="#fff">${f.s}</g><g fill="#000">${f.x}</g><g fill="#fff">${f.o||''}</g>`}
+ return `<g transform="translate(${x} ${y}) scale(${size/100})"><mask id="${id}" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">${inner}</mask><circle cx="50" cy="50" r="47" fill="none" stroke="${col}" stroke-opacity=".5" stroke-width="1"/><rect width="100" height="100" fill="${col}" mask="url(#${id})"/></g>`}
+function badgeSVG(tp,rs,sc,name){
+ const W=1080,H=1350,ff='Arial Narrow,Arial,Helvetica,sans-serif';
+ const dy=name?0:-50,cy=430+dy,BR=180,TS=150,ang=rs.length>1?[135,45]:[45];
+ const marks=mark(tp,'a',W/2-BR,cy-BR,BR*2)+rs.map((r,i)=>{const a=ang[i]*Math.PI/180,d=BR+22,tx=W/2+d*Math.cos(a),ty=cy+d*Math.sin(a);return `<circle cx="${tx}" cy="${ty}" r="${TS/2+8}" fill="#131b22" stroke="${HEX[r]}" stroke-opacity=".7" stroke-width="2"/>`+mark(r,'r',tx-TS/2,ty-TS/2,TS)}).join('');
+ const rn=rs.map(r=>T[r].n),rfs=rs.length>1?50:62;
+ const o=[...K].sort((a,b)=>sc[b]-sc[a]);
+ const bars=o.map((k,i)=>{const y=995+dy+i*60,w=Math.max(6,(sc[k]-8)/24*500);return `<text x="190" y="${y+12}" font-size="34" fill="#e8edf0" font-family="${ff}">${A[k].n}</text><rect x="360" y="${y-6}" width="500" height="14" rx="7" fill="#2a3540"/><rect x="360" y="${y-6}" width="${w}" height="14" rx="7" fill="${HEX[k]}"/><text x="${W-150}" y="${y+12}" font-size="34" fill="#e8edf0" text-anchor="end" font-family="${ff}">${sc[k]}</text>`}).join('');
+ return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
+<defs><radialGradient id="bg" cx="50%" cy="0%" r="90%"><stop offset="0" stop-color="#1d2a35"/><stop offset="1" stop-color="#0e1318"/></radialGradient></defs>
+<rect width="${W}" height="${H}" fill="url(#bg)"/><rect x="24" y="24" width="${W-48}" height="${H-48}" rx="36" fill="none" stroke="#2a3540" stroke-width="2"/>
+<text x="${W/2}" y="110" font-size="40" fill="#8d9aa5" text-anchor="middle" font-family="${ff}">Das Tier in mir</text>
+${name?`<text x="${W/2}" y="195" font-size="76" font-weight="700" fill="#ffffff" text-anchor="middle" font-family="${ff}">${xe(name)}</text>`:''}
+${marks}
+<text x="${W/2}" y="${775+dy}" font-size="116" font-weight="700" fill="${HEX[tp]}" text-anchor="middle" font-family="${ff}">${A[tp].n}</text>
+<text x="${W/2}" y="${850+dy}" font-size="${rfs}" font-weight="700" text-anchor="middle" font-family="${ff}">${rs.map((r,i)=>`<tspan fill="${HEX[r]}">${T[r].n}</tspan>${i<rs.length-1?'<tspan fill="#8d9aa5"> &amp; </tspan>':''}`).join('')}</text>
+<text x="${W/2}" y="${910+dy}" font-size="34" font-style="italic" fill="#8d9aa5" text-anchor="middle" font-family="${ff}">${rs.map(r=>xe(T[r].t)).join('  ·  ')}</text>
+${bars}
+${balanced(sc)?`<text x="${W/2}" y="${1238+dy}" font-size="30" fill="#e8edf0" text-anchor="middle" font-family="${ff}">Ausgeglichenes Profil</text>`:''}
+<text x="${W/2}" y="${H-60}" font-size="30" fill="#8d9aa5" text-anchor="middle" font-family="${ff}">Kein Sortierhut. Wir sind eine Crew.</text>
+</svg>`}
+function drawBadge(tp,rs,sc){
+ const name=(S.name||'').trim(),svg=badgeSVG(tp,rs,sc,name),img=document.getElementById('bimg');if(!img)return;
+ const txt=document.getElementById('stxt');if(txt)txt.value=`${name?name+': ':''}Ich bin ${A[tp].n} · ${rs.map(r=>T[r].n).join(' & ')} – Das Tier in mir`;
+ const url='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+ const im=new Image();
+ im.onload=()=>{try{const cv=document.createElement('canvas');cv.width=1080;cv.height=1350;cv.getContext('2d').drawImage(im,0,0);img.src=cv.toDataURL('image/png')}catch(e){img.src=url}};
+ im.onerror=()=>{img.src=url};
+ im.src=url;
+}
+const PLAN=[
+ ['Jetzt','Teaser','Alle machen den Test, finden ihr Tier und schauen sich die Rollen an.'],
+ ['Frühjahr','Kickoff-Treffen','Wir treffen uns, wählen unsere Rollen und bestimmen, wer als Erstes das Steuerrad übernimmt.'],
+ ['Frühjahr bis Sommer','Erste Runde','Verantwortungs-Board: Jede Person übernimmt eine kleine Aufgabe passend zu ihrer Rolle. Dazu Duo- & Trio-Missionen mit Gesprächskarten.'],
+ ['Sommer','Vibe-Check & Sommertreffen','Wir schauen anonym, wie es uns als Gruppe geht, feiern gemeinsam – und das Steuerrad wandert weiter.']
+];
+function radar(s){
+ const c=200,R=140,f=p=>p/100*R,ax=[['eule',0,-1],['hai',1,0],['delfin',0,1],['wal',-1,0]];
+ let g='';
+ [25,50,75,100].forEach(v=>{const r=f(v);g+=`<polygon points="${c},${c-r} ${c+r},${c} ${c},${c+r} ${c-r},${c}" fill="none" stroke="#2a3540"/><text x="${c+5}" y="${c-r+12}" font-size="10" fill="#8d9aa5">${v} %</text>`});
+ g+=`<path d="M${c} ${c-R}V${c+R}M${c-R} ${c}H${c+R}" stroke="#2a3540"/>`;
+ const p=ax.map(([k,x,y])=>[c+x*f(pct(s[k])),c+y*f(pct(s[k]))]);
+ g+=`<polygon points="${p.map(q=>q.join(',')).join(' ')}" fill="#ffffff" fill-opacity=".08" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/>`;
+ ax.forEach(([k,x,y],i)=>{g+=`<circle cx="${p[i][0]}" cy="${p[i][1]}" r="4.5" fill="${A[k].c}"/>`;
+  const tx=x>0?394:x<0?6:c,ty=y<0?c-R-18:y>0?c+R+30:c-12,an=x>0?'end':x<0?'start':'middle';
+  g+=`<text x="${tx}" y="${ty}" text-anchor="${an}" font-size="17" font-family="Barlow Condensed,sans-serif" letter-spacing="1" fill="${A[k].c}">${A[k].n.toUpperCase()} ${pct(s[k])} %</text>`});
+ document.getElementById('radar').innerHTML=g;
+}
+document.addEventListener('keydown',e=>{if(S.step>=0&&S.step<NQ&&/^[1-4]$/.test(e.key))document.getElementById('a'+e.key)?.click()});
+try{const d=JSON.parse(localStorage.getItem('tier-teaser-3')||'null');if(d&&Array.isArray(d.ans)&&d.ans.length===NQ)S=d}catch(e){}
+render();
+
+}
+</script>
+
+</body>
+</html>
