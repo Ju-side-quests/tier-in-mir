@@ -119,7 +119,10 @@ button:disabled{opacity:.4;cursor:default}
 .badge{margin-top:14px;max-width:420px}.badge img{width:100%;display:block;border-radius:18px;border:1px solid var(--line)}
 .bal{margin:4px 0 8px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;font-size:14.5px}
 .dock{position:relative;width:min(230px,56vw);margin:6px auto 46px}
-.dock>svg{width:100%;height:auto;display:block}
+.dock .ar{display:flex;gap:6%}.dock .ar svg{width:100%;height:auto;display:block;flex:1 1 0}
+.dock.two{width:min(400px,90vw);display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:20px}.dock.two .ar{flex:1 1 100%}.dock.two .tile{position:static;width:min(110px,26vw)}
+.tops{display:flex;gap:10px}.tops svg{flex:1 1 0;min-width:0}
+.thanks{text-align:center;font-family:"Barlow Condensed",sans-serif;font-size:24px;color:var(--hi);margin:28px 0 0}
 .tile{position:absolute;width:40%;aspect-ratio:1;border-radius:50%;background:var(--panel);top:68%;box-shadow:0 0 0 2px var(--panel)}
 .tile svg{width:100%;height:100%;display:block}
 .tile.tr{left:69%}.tile.tl{left:-9%}
@@ -252,7 +255,7 @@ function question(){
 const nxt=i=>{if(i<NQ-1)return i+1;const m=S.ans.findIndex(x=>!x);return m<0?NQ:m};
 function result(){
  const s=scores(S.ans),tp=tops(s),o=[...K].sort((a,b)=>s[b]-s[a]);
- app.innerHTML=`<div class="panel"><div class="top"><div>${em(tp[0])}</div>
+ app.innerHTML=`<div class="panel"><div class="top"><div class="tops">${tp.map(k=>em(k)).join('')}</div>
  <div><div class="muted">Dein Tier</div><h2 style="color:${A[tp[0]].c}">${tp.map(k=>A[k].n).join(' & ')}</h2>
  <p style="margin:.5em 0 0">${tp.map(k=>A[k].d).join(' ')}</p></div></div>
  <div class="bars">${o.map(k=>`<div class="bar"><span>${A[k].n}</span><div><i style="width:${pct(s[k])}%;background:${A[k].c}"></i></div><span>${pct(s[k])} %</span></div>`).join('')}</div>
@@ -284,9 +287,9 @@ function roles(){
  document.getElementById('back').onclick=()=>go(NQ);
 }
 function final(){
- const s=scores(S.ans),tp=tops(s)[0],rs=(Array.isArray(S.roles)&&S.roles.length)?S.roles:[tp];
- app.innerHTML=`<div class="panel final"><div class="dock">${em(tp)}${rs.map((r,i)=>`<div class="tile ${rs.length>1?(i?'tr':'tl'):'tr'}">${emT(r)}</div>`).join('')}</div>
- <h2><span style="color:${A[tp].c}">${A[tp].n}</span> · ${rs.map(r=>`<span style="color:${A[r].c}">${T[r].n}</span>`).join(' &amp; ')}</h2>
+ const s=scores(S.ans),tps=tops(s),tp=tps[0],rs=(Array.isArray(S.roles)&&S.roles.length)?S.roles:[tp];
+ app.innerHTML=`<div class="panel final"><div class="dock${tps.length>1?' two':''}"><div class="ar">${tps.map(k=>em(k)).join('')}</div>${rs.map((r,i)=>`<div class="tile ${rs.length>1?(i?'tr':'tl'):'tr'}">${emT(r)}</div>`).join('')}</div>
+ <h2>${tps.map(k=>`<span style="color:${A[k].c}">${A[k].n}</span>`).join(' &amp; ')} · ${rs.map(r=>`<span style="color:${A[r].c}">${T[r].n}</span>`).join(' &amp; ')}</h2>
  <p class="sub">Dein Tier begleitet dich – ${rs.length>1?'deine Rollen hast':'deine Rolle hast'} du gewählt.</p>
  ${rs.map((r,i)=>`<p style="margin-top:18px"><b>${rs.length>1?(i?'Zweite Rolle':'Hauptrolle')+' – ':''}${T[r].n}:</b> ${ROLE[r].d}</p><ul>${ROLE[r].t.map(x=>`<li>${x}</li>`).join('')}</ul>`).join('')}
  <p class="muted">Dein Ergebnis bleibt auf diesem Gerät gespeichert – wenn du die Seite wieder öffnest, ist es noch da.</p>
@@ -296,9 +299,10 @@ function final(){
  <blockquote>Niemand landet in einem Haus. Wir sind eine Crew – und jede Crew braucht jemanden, der plant, jemanden, der vorangeht, jemanden, der auf die anderen achtet, und jemanden, der neue Ideen hat. Der Test zeigt dir, was du schon mitbringst. Was du der Gruppe geben willst, entscheidest du selbst.</blockquote></div>
  <div class="panel"><h2>Unser Fahrplan bis zum Sommer</h2><p style="margin:.4em 0 0">Das hier ist nur der Anfang. Die genauen Termine legen wir gemeinsam fest.</p>
  <div class="plan">${PLAN.map((p,i)=>`<div><span class="when">${p[0]}</span><b>${p[1]}</b><p>${p[2]}</p></div>`).join('')}</div></div>
+ <p class="thanks">Danke fürs Mitmachen! – Valentin</p>
  <p class="foot">© 2026 Valentin Wörner – Konzept, Rollen und Demo. Grundlage: Arbeitsblatt „Das Tier in mir – meine Stärken“ von Valentin Wörner, erstellt für den BDKJ Fulda (Freiwilligendienste). Inspiration: Tiermodell, u. a. Tobias Beck.</p>`;
  document.getElementById('chg').onclick=()=>go(NQ+1);
- document.getElementById('stxt').value=`Ich bin ${A[tp].n} · ${rs.map(r=>T[r].n).join(' & ')} – Das Tier in mir`;
+ document.getElementById('stxt').value=`Ich bin ${tps.map(k=>A[k].n).join(' & ')} · ${rs.map(r=>T[r].n).join(' & ')} – Das Tier in mir`;
  document.getElementById('copy').onclick=async()=>{const t=document.getElementById('stxt');const m=document.getElementById('copied');try{await navigator.clipboard.writeText(t.value);m.textContent='Kopiert!'}catch(e){t.focus();t.select();m.textContent='Markiert – jetzt kopieren.'}};
  document.getElementById('again').onclick=()=>{S={step:0,ans:Array(NQ).fill(0),roles:[]};keep();render();top()};
 }
